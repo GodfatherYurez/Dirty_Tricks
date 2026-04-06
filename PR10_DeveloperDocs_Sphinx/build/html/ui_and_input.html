@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>UI и ввод &#8212; Dirty Tricks - Developer Docs</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Сборка и сопровождение" href="build_and_support.html" />
+    <link rel="prev" title="Игровая архитектура" href="gameplay_architecture.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="ui">
+<h1>UI и ввод<a class="headerlink" href="#ui" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id1">
+<h2>UI-поток<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h2>
+<p>В проекте наблюдаются следующие UI-компоненты:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UI_MainMenu</span></code> - главное меню;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GameHud</span></code> - игровой HUD;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WG_Pause</span></code> - окно паузы;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WG_End</span></code> - экран завершения уровня;</p></li>
+<li><p>вспомогательные экранные подсказки для взаимодействия.</p></li>
+</ul>
+<p>Типовой маршрут пользователя:</p>
+<ol class="arabic simple">
+<li><p>Старт в главном меню.</p></li>
+<li><p>Выбор начала игры.</p></li>
+<li><p>Переход на основной уровень.</p></li>
+<li><p>Отображение HUD и подсказок.</p></li>
+<li><p>Пауза по запросу пользователя.</p></li>
+<li><p>Показ финального состояния после завершения уровня.</p></li>
+</ol>
+</section>
+<section id="id2">
+<h2>Система ввода<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>В проекте активирована подсистема <code class="docutils literal notranslate"><span class="pre">Enhanced</span> <span class="pre">Input</span></code>.</p>
+<p>Наблюдаемые input-ассеты:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">IMC_Default</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IMC_MouseLook</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Move</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Look</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_MouseLook</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Jump</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Interacte</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_OpenDoor</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Pause</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IA_Ability</span></code>.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Рекомендации по сопровождению<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p>при изменении действия игрока нужно обновлять одновременно input-ассеты, HUD-подсказки и пользовательскую документацию;</p></li>
+<li><p>если меняется логика взаимодействия, важно проверить <code class="docutils literal notranslate"><span class="pre">BP_FirstPersonPlayerController</span></code> и связанные виджеты;</p></li>
+<li><p>названия input-ассетов стоит сохранять согласованными с назначением действия.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Dirty Tricks Developer Documentation</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Разделы</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Обзор проекта</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project_structure.html">Структура проекта</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gameplay_architecture.html">Игровая архитектура</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">UI и ввод</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">UI-поток</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">Система ввода</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">Рекомендации по сопровождению</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="build_and_support.html">Сборка и сопровождение</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="gameplay_architecture.html" title="предыдущая глава">Игровая архитектура</a></li>
+      <li>Next: <a href="build_and_support.html" title="следующая глава">Сборка и сопровождение</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Yuraa.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/ui_and_input.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

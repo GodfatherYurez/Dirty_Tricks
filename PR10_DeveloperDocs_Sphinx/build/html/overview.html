@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Обзор проекта &#8212; Dirty Tricks - Developer Docs</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Структура проекта" href="project_structure.html" />
+    <link rel="prev" title="Документация разработчика Dirty Tricks" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Обзор проекта<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Назначение<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Dirty</span> <span class="pre">Tricks</span></code> - одиночная игра-платформер от первого лица в хэллоуинском
+сеттинге. Игрок проходит уровень, взаимодействует с объектами окружения,
+обнаруживает монстров и завершает сцену через финальный портал.</p>
+<p>Подтвержденные характеристики проекта:</p>
+<ul class="simple">
+<li><p>движок: <code class="docutils literal notranslate"><span class="pre">Unreal</span> <span class="pre">Engine</span> <span class="pre">5.6</span></code>;</p></li>
+<li><p>тип реализации: преимущественно <code class="docutils literal notranslate"><span class="pre">Blueprints</span></code> и <code class="docutils literal notranslate"><span class="pre">UMG</span></code>;</p></li>
+<li><p>целевая платформа: <code class="docutils literal notranslate"><span class="pre">Win64</span></code>;</p></li>
+<li><p>стартовая карта игры: <code class="docutils literal notranslate"><span class="pre">/Game/LevelPrototyping/MainMenu2</span></code>;</p></li>
+<li><p>основная игровая карта: <code class="docutils literal notranslate"><span class="pre">MainGame1</span></code>;</p></li>
+<li><p>карта редактора: <code class="docutils literal notranslate"><span class="pre">WhiteBox</span></code>.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Причины выбора такого формата документации<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<p>В проекте практически отсутствует прикладной C++-код, поэтому описание
+архитектуры и сопровождения должно опираться на карты, конфиги, ассеты и
+blueprint-подсистемы. Именно поэтому разработческая документация строится как
+структурированное техническое описание проекта, а не только как API-справка.</p>
+</section>
+<section id="id4">
+<h2>Точки входа в проект<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Основные точки входа и управления:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Config/DefaultEngine.ini</span></code> задает <code class="docutils literal notranslate"><span class="pre">GameDefaultMap</span></code> и <code class="docutils literal notranslate"><span class="pre">GlobalDefaultGameMode</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Config/DefaultInput.ini</span></code> включает <code class="docutils literal notranslate"><span class="pre">Enhanced</span> <span class="pre">Input</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Content/FirstPerson/Blueprints</span></code> содержит основную игровую логику;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Content/LevelPrototyping</span></code> содержит карты <code class="docutils literal notranslate"><span class="pre">MainMenu2</span></code> и <code class="docutils literal notranslate"><span class="pre">MainGame1</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Dirty Tricks Developer Documentation</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Разделы</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Обзор проекта</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">Назначение</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">Причины выбора такого формата документации</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">Точки входа в проект</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="project_structure.html">Структура проекта</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gameplay_architecture.html">Игровая архитектура</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_and_input.html">UI и ввод</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build_and_support.html">Сборка и сопровождение</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="предыдущая глава">Документация разработчика Dirty Tricks</a></li>
+      <li>Next: <a href="project_structure.html" title="следующая глава">Структура проекта</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Yuraa.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/overview.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
